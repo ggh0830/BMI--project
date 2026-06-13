@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI 계산기</title>
+    <style>
+body {
+    background-color: #f5f7fa;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 100px;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #2196F3;
+}
+</style>
+</head>
+<body>
+    <h2>BMI 계산기</h2>
+
+<input type="number" id="height" placeholder="키(cm)">
+<input type="number" id="weight" placeholder="몸무게(kg)">
+<button onclick="bmi()">계산</button>
+
+<p id="result"></p>
+
+<script>
+function bmi() {
+    let h = document.getElementById("height").value / 100;
+    let w = document.getElementById("weight").value;
+    let result = w / (h * h);
+
+    document.getElementById("result").innerHTML =
+        "BMI : " + result.toFixed(1);
+}
+</script>
+
+    
+</body>
+</html>
