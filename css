@@ -1,46 +1,86 @@
-JavaScript
-빈 값 검사, 목록 추가, 삭제 및 입력창 초기화를 처리합니다.
+CSS
+입력창·버튼 배치와 목록 카드 스타일 및 포커스 접근성을 담당합니다.
 
-const locationInput = document.getElementById("locationInput");
-const addBtn = document.getElementById("addBtn");
-const locationList = document.getElementById("locationList");
-
-function addTodo() {
-  const value = locationInput.value.trim();
-
-  if (!value) {
-    alert("주차 위치를 입력해 주세요.");
-    locationInput.focus();
-    return;
-  }
-
-  const item = document.createElement("li");
-  item.className = "parking-item";
-
-  const textSpan = document.createElement("span");
-  textSpan.className = "parking-text";
-  textSpan.textContent = value;
-
-  const deleteBtn = document.createElement("button");
-  deleteBtn.type = "button";
-  deleteBtn.className = "delete-btn";
-  deleteBtn.textContent = "삭제";
-  deleteBtn.addEventListener("click", () => {
-    item.remove();
-  });
-
-  item.appendChild(textSpan);
-  item.appendChild(deleteBtn);
-  locationList.appendChild(item);
-
-  locationInput.value = "";
-  locationInput.focus();
+* {
+  box-sizing: border-box;
 }
 
-addBtn.addEventListener("click", addTodo);
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  background-color: #f4f6f9;
+  color: #1f2937;
+  line-height: 1.5;
+}
 
-locationInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    addTodo();
-  }
-});
+.app-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#locationInput {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+#addBtn {
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#addBtn:hover {
+  background-color: #1d4ed8;
+}
+
+#locationList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.parking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.delete-btn {
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #b91c1c;
+  background-color: #fee2e2;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
